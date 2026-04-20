@@ -1,0 +1,68 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+        x:Class="AvaloniaApplication4.Window1"
+        x:CompileBindings="False"
+        Title="Главное окно">
+
+    <Grid RowDefinitions="40,*,*"
+          ColumnDefinitions="*,*,*"
+          ShowGridLines="True">
+        <TextBox Watermark="Введите для поиска"
+                 Name="SearchBox"
+                 KeyUp="SearchBox_KeyUp">
+			
+        </TextBox>
+
+        <ComboBox Grid.Column="1"
+                  PlaceholderText="Выберите для сортировки"
+                  Name="SortBox"
+                  SelectionChanged="SortBox_SelectionChanged">
+            <ComboBoxItem>По возрастанию</ComboBoxItem>
+			 <ComboBoxItem>По убыванию</ComboBoxItem>
+        </ComboBox>
+		<ListBox Name="ListProduct"
+                 Grid.ColumnSpan="3"
+                 Grid.Row="1"
+                 Grid.RowSpan="3"
+                 SelectionChanged="ListProduct_SelectionChanged">
+			<ListBox.ItemTemplate>
+				<DataTemplate>
+					<StackPanel>
+                        <Image Source="{Binding GetImage}"
+                               Height="200">
+							
+                        </Image>
+						<TextBlock Text="{Binding Nameproduct}">
+							
+                        </TextBlock>
+
+                        <TextBlock Text="{Binding Cost}">
+							
+                        </TextBlock>
+
+                        <Button Content="Удалить"
+                                Tag="{Binding Idproduct}"
+                                Click="Button_Click_2">
+							
+                        </Button>
+                    </StackPanel>
+                </DataTemplate>
+            </ListBox.ItemTemplate>
+        </ListBox>
+        <Button Content="Добавить товар"
+                Click="Button_Click"
+                Name="AddProd"
+                Grid.Column="3">
+			
+        </Button>
+
+         <Button Content="Выйти"
+                 Grid.Column="4"
+                 Click="Button_Click_1">
+			
+        </Button>
+    </Grid>
+</Window>
